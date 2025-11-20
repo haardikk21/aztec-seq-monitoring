@@ -1,0 +1,60 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'nodes-monitor'
+
+scrape_configs:
+  # Testnet Reth
+  - job_name: 'reth-testnet'
+    static_configs:
+      - targets: ['reth-testnet:9001']
+        labels:
+          network: 'testnet'
+          node_type: 'reth'
+          instance: 'reth-testnet'
+
+  # Testnet Prysm
+  - job_name: 'prysm-testnet'
+    static_configs:
+      - targets: ['prysm-testnet:8080']
+        labels:
+          network: 'testnet'
+          node_type: 'prysm'
+          instance: 'prysm-testnet'
+
+  # Testnet Aztec (via OTEL Collector)
+  - job_name: 'aztec-testnet'
+    static_configs:
+      - targets: ['aztec-otel-testnet:8889']
+        labels:
+          network: 'testnet'
+          node_type: 'aztec'
+          instance: 'aztec-testnet'
+
+  # Mainnet Reth
+  - job_name: 'reth-mainnet'
+    static_configs:
+      - targets: ['reth-mainnet:9001']
+        labels:
+          network: 'mainnet'
+          node_type: 'reth'
+          instance: 'reth-mainnet'
+
+  # Mainnet Prysm
+  - job_name: 'prysm-mainnet'
+    static_configs:
+      - targets: ['prysm-mainnet:8080']
+        labels:
+          network: 'mainnet'
+          node_type: 'prysm'
+          instance: 'prysm-mainnet'
+
+  # Mainnet Aztec (via OTEL Collector)
+  - job_name: 'aztec-mainnet'
+    static_configs:
+      - targets: ['aztec-otel-mainnet:8889']
+        labels:
+          network: 'mainnet'
+          node_type: 'aztec'
+          instance: 'aztec-mainnet'

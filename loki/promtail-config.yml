@@ -1,0 +1,131 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  # Testnet Reth
+  - job_name: reth-testnet
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+        filters:
+          - name: name
+            values: [reth-testnet]
+    relabel_configs:
+      - source_labels: ['__meta_docker_container_name']
+        regex: '^/reth-testnet$'
+        action: keep
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(.*)'
+        target_label: 'container'
+      - replacement: testnet
+        target_label: network
+      - replacement: reth
+        target_label: node_type
+
+  # Testnet Prysm
+  - job_name: prysm-testnet
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+        filters:
+          - name: name
+            values: [prysm-testnet]
+    relabel_configs:
+      - source_labels: ['__meta_docker_container_name']
+        regex: '^/prysm-testnet$'
+        action: keep
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(.*)'
+        target_label: 'container'
+      - replacement: testnet
+        target_label: network
+      - replacement: prysm
+        target_label: node_type
+
+  # Testnet Aztec
+  - job_name: aztec-testnet
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+        filters:
+          - name: name
+            values: [aztec-testnet]
+    relabel_configs:
+      - source_labels: ['__meta_docker_container_name']
+        regex: '^/aztec-testnet$'
+        action: keep
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(.*)'
+        target_label: 'container'
+      - replacement: testnet
+        target_label: network
+      - replacement: aztec
+        target_label: node_type
+
+  # Mainnet Reth
+  - job_name: reth-mainnet
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+        filters:
+          - name: name
+            values: [reth-mainnet]
+    relabel_configs:
+      - source_labels: ['__meta_docker_container_name']
+        regex: '^/reth-mainnet$'
+        action: keep
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(.*)'
+        target_label: 'container'
+      - replacement: mainnet
+        target_label: network
+      - replacement: reth
+        target_label: node_type
+
+  # Mainnet Prysm
+  - job_name: prysm-mainnet
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+        filters:
+          - name: name
+            values: [prysm-mainnet]
+    relabel_configs:
+      - source_labels: ['__meta_docker_container_name']
+        regex: '^/prysm-mainnet$'
+        action: keep
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(.*)'
+        target_label: 'container'
+      - replacement: mainnet
+        target_label: network
+      - replacement: prysm
+        target_label: node_type
+
+  # Mainnet Aztec
+  - job_name: aztec-mainnet
+    docker_sd_configs:
+      - host: unix:///var/run/docker.sock
+        refresh_interval: 5s
+        filters:
+          - name: name
+            values: [aztec-mainnet]
+    relabel_configs:
+      - source_labels: ['__meta_docker_container_name']
+        regex: '^/aztec-mainnet$'
+        action: keep
+      - source_labels: ['__meta_docker_container_name']
+        regex: '/(.*)'
+        target_label: 'container'
+      - replacement: mainnet
+        target_label: network
+      - replacement: aztec
+        target_label: node_type
+
